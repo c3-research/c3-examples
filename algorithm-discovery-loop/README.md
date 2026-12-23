@@ -17,7 +17,7 @@ Run it across three C3 GPU jobs:
 
 ```bash
 python3 launch_shards.py --shards 3
-while read job; do c3 pull "$job"; done < shard-jobs.txt
+while read job; do c3 job pull "$job"; done < shard-jobs.txt
 python3 merge.py job_*/artifacts
 cat merged-results/leaderboard.md
 ```
