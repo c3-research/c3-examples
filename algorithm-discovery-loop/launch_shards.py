@@ -63,7 +63,7 @@ def main() -> int:
         path.chmod(0o755)
         print(f"Submitting shard {shard + 1}/{args.shards}...")
         proc = subprocess.Popen(
-            ["c3", "deploy", str(path)],
+            ["c3", "job", "start", str(path)],
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
             text=True,
@@ -91,7 +91,7 @@ def main() -> int:
     for job_id in job_ids:
         print(f"  {job_id}")
     print("\nWhen they finish:")
-    print("  while read job; do c3 pull \"$job\"; done < shard-jobs.txt")
+    print("  while read job; do c3 job pull \"$job\"; done < shard-jobs.txt")
     print("  python3 merge.py job_*/artifacts")
     print("  cat merged-results/leaderboard.md")
     return 0

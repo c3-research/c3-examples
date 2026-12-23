@@ -30,9 +30,11 @@ curl -fsSL https://cthree.cloud/install.sh | sh   # install
 c3 login
 git clone https://github.com/c3-research/c3-examples.git
 cd c3-examples/pytorch-matmul
-c3 deploy -f   # submit and follow logs
-c3 pull        # download results
+c3 job start -f    # submit and follow logs
+c3 job pull        # download results
 ```
+
+The `c3 job` commands need c3 v0.93.0 or later; run `c3 update` if yours is older. On macOS 11, use the older names in the [CLI docs](https://docs.cthree.cloud/cli#c3-job) instead.
 
 ## Examples
 
@@ -52,7 +54,7 @@ CPU and on the GPU and saves the results. This is the example the
 
 ```bash
 cd pytorch-matmul
-c3 deploy -f
+c3 job start -f
 ```
 
 ### hello.sbatch
@@ -62,7 +64,7 @@ Minimal legacy Slurm script, deployed unchanged. Prints system info and runs
 legacy storage pathway:
 
 ```bash
-c3 deploy hello.sbatch --storage=legacy
+c3 job start hello.sbatch --storage=legacy
 ```
 
 ### algorithm-discovery-loop
